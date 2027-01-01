@@ -417,7 +417,7 @@ button,a,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:tra
 #scrim{display:none}
 @media(max-width:680px){
 #app #sbBtn,#workspace #sbBtn{display:grid!important;place-items:center}
-#app .layout #sidebar{display:flex!important;position:fixed!important;top:0!important;bottom:0;left:0;width:min(300px,84vw);height:100dvh!important;max-height:none!important;z-index:96;overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top)) 14px 24px;transform:translateX(-105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+#app .layout #sidebar{display:flex!important;position:fixed!important;top:0!important;bottom:0;left:0;width:min(300px,84vw);height:calc(100dvh/var(--zf,1))!important;max-height:none!important;z-index:96;overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top)) 14px 24px;transform:translateX(-105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
 body.drawer #app .layout #sidebar,#sidebar[style*="transform"]{visibility:visible!important}
 body.drawer #app .layout #sidebar{transform:none;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 #scrim{display:block;position:fixed;inset:0;z-index:95;background:rgba(15,25,45,.42);opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cM2aTYbOEUpAPivWb9pIG60EhLSzQYe52le9ZtLVuio=' 'sha256-O3GEfCr4A3tt6XE8lV/Z+vma/EccA2BoxykMfNp/cko=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org; font-src data:; connect-src 'self' https://www.googleapis.com https://oauth2.googleapis.com; frame-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lj8wK6JmNgbwiXxLSfq/AhQrIUCAHpyzfyr03w0gVAQ=' 'sha256-O3GEfCr4A3tt6XE8lV/Z+vma/EccA2BoxykMfNp/cko=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org; font-src data:; connect-src 'self' https://www.googleapis.com https://oauth2.googleapis.com; frame-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#095BD4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -474,12 +474,50 @@ body .vault-code,body code{font-family:'Roboto Mono',ui-monospace,monospace!impo
 .navi-mini .sasa{position:absolute;left:50%;top:50%;margin:-40px 0 0 -38px;transform:scale(calc(var(--n)/74))}
 .sasa-eye{animation:naviBlink 4s infinite;transform-origin:center}
 .sasa-limb{animation:naviWave 3.2s ease-in-out infinite;transform-origin:0 50%}
-.navi-remind .navi-mini,.entry-head .navi-mini{animation:naviHop 2.6s ease-in-out infinite}
 @keyframes naviBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
 @keyframes naviWave{0%,60%,100%{transform:rotate(-25deg)}68%,84%{transform:rotate(-70deg)}76%,92%{transform:rotate(-15deg)}}
 @keyframes naviHop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-7px)}86%{transform:translateY(0)}92%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.sasa-body,.sasa-eye,.sasa-limb,.navi-mini{animation:none!important}}
 #driveBox input{display:block;width:min(360px,100%);margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:16px}#driveBox .eyewrap{width:min(360px,100%);margin:8px 0}#driveBox .eyewrap input{width:100%;margin:0;box-sizing:border-box}#driveBox .eye{margin:0;padding:0;min-height:0}#driveBox button[data-d]{margin:4px 4px 0 0}
+
+/* Navi khối */
+.nbot{display:inline-block;flex:none;width:76px;height:80px;vertical-align:middle}
+.nbot svg{display:block;width:100%;height:100%;overflow:visible}
+.navi-mini .nbot{width:100%;height:100%}
+.navi-mini{animation:none}
+.nb-eyes{transform-origin:80px 72px;animation:nbBlink 4s infinite}
+.nb-party .nb-eyes,.nb-wave .nb-eyes,.nb-sleep .nb-eyes{animation:none}
+.nb-leaf{transform-origin:80px 46px;animation:nbSway 3s ease-in-out infinite}
+.nb-up{transform-origin:80px 108px;animation:nbBreathe 3s ease-in-out infinite}
+.nb-wave .nb-armr{transform-origin:121px 86px;animation:nbWave 1.6s ease-in-out infinite}
+.nb-party .nb-all{animation:nbJump 1.2s ease-out infinite}
+.nb-remind .nb-all{animation:nbHop 2.4s ease-in-out infinite}
+.nb-remind .nb-horn{transform-origin:131px 86px;animation:nbShout 2.4s ease-in-out infinite}
+.nb-remind .nb-sound{animation:nbSound 2.4s ease-in-out infinite}
+.nb-remind .nb-mouth{transform-origin:80px 88px;animation:nbTalk 2.4s ease-in-out infinite}
+.nb-point .nb-arrow{animation:nbNudge 1s ease-in-out infinite}
+.nb-think .nb-up{animation:nbTilt 2.8s ease-in-out infinite}
+.nb-dot{animation:nbFade 1.8s infinite}.nb-dot1{animation-delay:.3s}.nb-dot2{animation-delay:.6s}
+.nb-search .nb-up,.nb-search .nb-lens{animation:nbLook 2.4s ease-in-out infinite}
+.nb-sleep .nb-up{animation-duration:4.5s}
+.nb-z{animation:nbZ 2.4s ease-out infinite}.nb-z2{animation-delay:1.2s}
+.empty>.nbot{display:block;margin:0 auto 8px}
+.toast .nbot{width:34px;height:36px;margin:-8px 8px -8px -4px}
+@keyframes nbBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+@keyframes nbSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+@keyframes nbBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.01,.975)}}
+@keyframes nbWave{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(22deg)}}
+@keyframes nbJump{0%,100%{transform:translateY(0)}45%{transform:translateY(-22px)}80%{transform:translateY(0)}}
+@keyframes nbHop{0%,55%,100%{transform:translateY(0)}65%{transform:translateY(-9px)}75%{transform:translateY(0)}83%{transform:translateY(-4px)}91%{transform:translateY(0)}}
+@keyframes nbShout{0%,55%,100%{transform:rotate(0)}65%,90%{transform:rotate(-10deg)}}
+@keyframes nbSound{0%,58%,100%{opacity:0}65%,74%,85%{opacity:1}70%,79%{opacity:.25}}
+@keyframes nbTalk{0%,55%,100%{transform:scaleY(.6)}65%,75%,87%{transform:scaleY(1.25)}70%,81%{transform:scaleY(.6)}}
+@keyframes nbNudge{50%{transform:translateX(6px)}}
+@keyframes nbTilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-2deg)}}
+@keyframes nbFade{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes nbLook{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+@keyframes nbZ{0%{opacity:0;transform:translate(-4px,6px)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-10px)}}
+@media(prefers-reduced-motion:reduce){.nbot *{animation:none!important}}
 </style><style>#previewbar{display:none!important}.app-header,#workspace.phone-view .app-header{top:0!important}#sidebar{top:var(--hh,78px)!important;height:calc(100dvh/var(--zf,1) - var(--hh,78px))!important}#overlay{inset:0!important}#panel{top:0!important}#app{min-height:calc(100dvh/var(--zf,1))!important}@media(min-width:761px){.layout{min-height:calc((100vh - var(--hh,78px))/var(--zf,1))!important}}</style></head>
 <body>
 <div id="previewbar"><div class="preview-title"><span class="preview-dot"></span> Prototype thiết kế <span class="preview-extra">· Bản demo công khai · Dữ liệu minh họa</span></div><div class="preview-actions"><button id="tourBtn" class="preview-button"><span id="tourIcon"></span><span id="tourLabel">Xem demo</span></button><div class="view-toggle" aria-label="Chế độ xem"><button id="webMode" class="selected" title="Giao diện web" aria-label="Giao diện web"></button><button id="appMode" title="Giao diện điện thoại" aria-label="Giao diện điện thoại"></button></div></div></div>
@@ -534,11 +572,32 @@ function head(a,b,act=''){return '<div class="page-head"><div><h1>'+a+'</h1><p>'
 function sect(t,action=''){return '<div class="section-title"><h2>'+t+'</h2>'+action+'</div>'}
 function tile(id,sub,klass=''){return '<button class="action-tile" data-go="'+id+'"><span class="tile-icon '+klass+'">'+ico(modules[id][0])+'</span><strong>'+titleFor(id)+'</strong><small>'+sub+'</small></button>'}
 function row(id,text,sub,icon,attr=''){return '<button class="service-row" '+(attr||'data-go="'+id+'"')+'><span class="tile-icon">'+ico(icon||modules[id]?.[0]||'info')+'</span><span class="info"><strong>'+text+'</strong><small>'+sub+'</small></span><span class="chev">'+ico('chevron','small-icon')+'</span></button>'}
-function sasa(){return sasaOld()}function sasaOld(){return '<div class="sasa" aria-label="Navi, sinh vật nhỏ màu xanh"><div class="sasa-body"><span class="sasa-eye"></span><span class="sasa-eye right"></span><span class="sasa-smile"></span><span class="sasa-blush"></span><span class="sasa-blush right"></span><span class="sasa-limb"></span></div></div>'}
+/* Navi khối: nhân vật robot của Navivi, mỗi dáng một việc */
+function naviBot(pose){pose=pose||'wave';const A='#0b5cd5',D='#0a46a3',K='#1c2633',E='#9fd0ff';
+const r=(x,y,w,h,f,rx,c)=>'<rect'+(c?' class="'+c+'"':'')+' x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+f+'"/>';
+const arm=(c,p)=>'<g class="'+c+'"><polyline points="'+p.join(' ')+'" fill="none" stroke="'+D+'" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'+r(p[2][0]-6,p[2][1]-6,12,12,A,3.5)+'</g>';
+const leg=(c,x,f)=>'<g class="'+c+'"><path d="M'+x+' 108L'+f+' 121.5" stroke="'+D+'" stroke-width="12" stroke-linecap="round"/>'+r(f-8,116.5,16,9,D,3)+'</g>';
+const L={rest:[[39,86],[33,94.4],[31.6,102.8]],up:[[39,86],[29,75],[30,62]],hip:[[39,86],[29,95],[39,102]],low:[[39,86],[31,97],[37,107]]},R={rest:[[121,86],[127,94.4],[128.4,103]],up:[[121,86],[131,75],[130,62]],wave:[[121,86],[132,79],[132,64]],out:[[121,86],[132,84],[143,81]],chin:[[121,86],[127,100],[112,96]],hold:[[121,86],[131,90],[130,80]],horn:[[121,86],[136,95],[140,86]]};
+const P={wave:['rest','wave','happy'],party:['up','up','happy'],idle:['rest','rest','dot'],remind:['rest','horn','big'],point:['hip','out','dot'],think:['rest','chin','dot'],search:['rest','hold','dot'],sleep:['low','rest','line']}[pose]||['rest','rest','dot'];
+const look={point:4,think:-4}[pose]||0;
+const eye=x=>P[2]==='happy'?r(x-2,72,5,6,E)+r(x+2,67,6,6,E)+r(x+8,72,5,6,E):P[2]==='line'?r(x-1,71,13,4,E):P[2]==='big'?r(x-1,64,12,17,E,3):r(x,65,10,15,E,2);
+let prop='';
+if(pose==='party')prop=r(30,42,6,6,'#f2c14e')+r(136,38,6,6,'#e0567a')+r(143,78,5,5,'#4bae7f')+r(22,82,5,5,'#8a6fd1');
+if(pose==='remind')prop='<g transform="translate(9,3)"><g class="nb-horn"><rect x="128" y="86" width="7" height="15" rx="3" fill="#1c2633"/><path d="M122 73h10l18-13v41l-18-13h-10z" fill="#f2a93b" stroke="#f2a93b" stroke-width="3" stroke-linejoin="round"/><rect x="147" y="57" width="7" height="47" rx="3.5" fill="#c97f12"/><rect x="118" y="73" width="8" height="15" rx="3" fill="#c97f12"/></g><g class="nb-sound" stroke="#f2a93b" stroke-width="4" stroke-linecap="round"><path d="M160 66l8-6M162 81h10M160 96l8 6"/></g></g>';
+if(pose==='point')prop='<path class="nb-arrow" d="M136 54h10v-6l11 10-11 10v-6h-10z" fill="'+A+'"/>';
+if(pose==='think')prop=[0,1,2].map(i=>r(126+i*9,50-i*10,6+i,6+i,A,1,'nb-dot nb-dot'+i)).join('');
+if(pose==='search')prop='<g class="nb-lens"><circle cx="134" cy="76" r="13" fill="#ffffffaa" stroke="#5a6675" stroke-width="5"/></g>';
+if(pose==='sleep')prop='<g font-family="Roboto Mono,monospace" font-weight="700" fill="'+A+'"><text class="nb-z" x="128" y="62" font-size="13">z</text><text class="nb-z nb-z2" x="140" y="48" font-size="18">z</text></g>';
+const leaf='<g class="nb-leaf">'+r(77,38,6,10,D)+r(95,20,18,6,A)+r(89,26,24,6,A)+r(83,32,24,6,A)+r(83,38,12,6,A)+'</g>';
+return '<span class="nbot nb-'+pose+'" role="img" aria-label="Navi"><svg viewBox="'+(pose==='remind'?'22 24 162 130':'22 28 126 126')+'"><ellipse class="nb-shadow" cx="85" cy="147" rx="36" ry="5" fill="#000" opacity=".1"/><g transform="translate(5,16.5)"><g class="nb-all">'+leg('nb-legl',66,63)+leg('nb-legr',94,97)+'<g class="nb-up">'+arm('nb-arml',L[P[0]])+arm('nb-armr',R[P[1]])+leaf+r(38,46,84,66,A,14)+r(29,66,9,20,D,3)+r(122,66,9,20,D,3)+r(47,55,66,40,K,9)+'<g transform="translate('+look+',0)"><g class="nb-eyes">'+eye(60)+eye(90)+'</g></g>'+(pose==='remind'?r(75,83,10,10,E,3,'nb-mouth'):'')+'</g></g></g>'+prop+'</svg></span>'}
+function sasa(pose){return naviBot(pose)}
+/* Navi xuất hiện ở chỗ trống và khi lưu xong */
+new MutationObserver(()=>{document.querySelectorAll('.empty:not([data-nb])').forEach(e=>{e.dataset.nb=1;if(!e.querySelector('svg'))e.insertAdjacentHTML('afterbegin',naviBot('sleep'))});document.querySelectorAll('p:not([data-nb])').forEach(e=>{e.dataset.nb=1;if(/^(Không thấy|Chưa có .* nào)/.test(e.textContent)&&!e.closest('.empty'))e.insertAdjacentHTML('afterbegin',naviBot(/^Không/.test(e.textContent)?'search':'sleep'))})}).observe(document.documentElement,{childList:true,subtree:true});
+
 function sasaCard(){return '<div class="sasa-card">'+sasa()+'<div><h3>Hey, Navi!</h3><p>'+T('Bạn không cần tự tìm hiểu mọi thứ một mình.','You don’t have to figure everything out alone.')+'</p><button class="text-button" data-act="sasa">'+T('Trò chuyện với Navi','Ask Navi')+'</button></div></div>'}
 function notice(text){return '<div class="notice">'+ico('info')+'<div>'+text+'</div></div>'}
 function eventRows(limit=3){let c=info().city;const events=[['07','JAN','Cà phê & làm quen','Gặp gỡ · '+c,'coffee'],['10','JAN','Badminton cuối tuần','Thể thao · '+c,'sport'],['15','JAN','Kết nối nghề nghiệp','Networking · '+c,'network']];return events.slice(0,limit).map(e=>'<div class="event-row"><div class="datebox"><strong>'+e[0]+'</strong>'+e[1]+'</div><div class="event-info"><strong>'+e[2]+'</strong><small>'+e[3]+' · Minh họa</small></div><button class="secondary small-icon" data-act="event" data-val="'+e[4]+'">'+(s.joined.includes(e[4])?'Đã lưu':'Chi tiết')+'</button></div>').join('')}
-function naviPin(n){return '<span class="navi-mini" style="--n:'+n+'">'+sasaOld()+'</span>'}
+function naviPin(n,pose){return '<span class="navi-mini" style="--n:'+n+'">'+naviBot(pose||'wave')+'</span>'}
 function hm(v){const au=s.country==='au',art=id=>{s.art={...(s.art||{}),[s.country]:id}};
 if(v==='visa'){s.visaView='doc';go('visa')}
 else if(v==='occ'){s.visaView='occ';go('visa');document.getElementById('oslBox')?.scrollIntoView()}
@@ -571,7 +630,7 @@ return '<div class="page home-page">'+
 '<button class="search home-search" data-act="search">'+ico('search')+'<span>'+T('Tìm visa, nghề, trường…','Search visas, jobs, schools…')+'</span></button>'+
 (ask?'<div class="card where-card"><strong>'+T('Bạn đang ở đâu?','Where are you now?')+'</strong><div class="tabs"><button class="chip" data-act="where" data-val="arrived">'+T('Đang ở '+cn,'Already in '+cn)+'</button><button class="chip" data-act="where" data-val="prep">'+T('Đang chuẩn bị đi','Preparing to go')+'</button></div></div>':'')+
 '<div class="round-grid">'+[['visa','passport','Visa',''],['occ','briefcase','Nghề thiếu','green'],['school','study','Trường',''],['career','clock','Việc làm','peach'],['sch','star','Học bổng','yellow'],['community','users','Cộng đồng','green'],['tax','wallet','Thuế',''],['housing','home','Nhà ở','peach']].map(a=>'<button class="round-btn" data-act="hm" data-val="'+a[0]+'"><span class="round-ico '+a[3]+'">'+ico(a[1])+'</span><span>'+a[2]+'</span></button>').join('')+'</div>'+
-'<button class="navi-remind" data-go="'+rmd.go+'">'+naviPin(34)+'<span><b>Navi nhắc:</b> '+rmd.t+'</span></button>'+
+'<button class="navi-remind" data-go="'+rmd.go+'">'+naviPin(48,'remind')+'<span><b>Navi nhắc:</b> '+rmd.t+'</span></button>'+
 '<h2 class="rank-title">Nên xem tuần này</h2><p class="rank-note">Bảng tìm nhiều nhất chưa có số liệu, nên Navi gợi ý ba mục này.</p>'+
 '<div class="rank-list">'+top.map((x,i)=>row(i+1,'data-act="hm" data-val="'+x[0]+'"',x[1],x[2])).join('')+'</div>'+
 (mine.length?'<h2 class="rank-title">Bạn hay mở</h2><p class="rank-note">Đếm ngay trên máy bạn, không gửi đi đâu.</p><div class="rank-list">'+mine.map((x,i)=>row(i+1,'data-go="'+x[0]+'"',titleFor(x[0]),'Đã mở '+x[1]+' lần')).join('')+'</div>':'')+
@@ -1194,11 +1253,11 @@ function profile(){return '<div class="page">'+head('Hồ sơ & cài đặt','B�
 [['easy','Chế độ dễ đọc','Chữ lớn hơn, nhiều khoảng trống.'],['english','Nhãn điều hướng English','Đổi giao diện sang tiếng Anh; một số nội dung chi tiết vẫn còn tiếng Việt.'],['reduce','Giảm chuyển động','Tắt hiệu ứng chuyển cảnh.'],['theme','Giao diện tối','Giảm nền sáng khi dùng buổi tối.']].map(a=>'<div class="switch-row"><div><strong>'+a[1]+'</strong><small>'+a[2]+'</small></div><button aria-label="'+a[1]+'" role="switch" aria-checked="'+(a[0]==='theme'?s.theme==='dark':!!s[a[0]])+'" class="switch '+((a[0]==='theme'?s.theme==='dark':s[a[0]])?'on':'')+'" data-act="setting" data-val="'+a[0]+'"></button></div>').join('')+'</div><div class="card"><h3>Quyền riêng tư</h3><p>Mọi thông tin bạn nhập (giờ làm, chi tiêu, giấy tờ, ghi chú) chỉ lưu trong trình duyệt trên máy này, không gửi lên máy chủ. File và danh sách giấy tờ có thể bật mã hóa ở trang này. Các mục khác chưa mã hóa, đừng nhập số giấy tờ vào đó.</p><button class="secondary block" style="margin-top:15px" data-act="reset">Xóa dữ liệu trên máy này</button><a class="detail-link" href="project-brief.html">Đọc đặc tả dự án & nghiên cứu UX</a></div></div></div>'}
 function render(){const app=$('app');app.dataset.page=s.page;app.classList.toggle('sb-collapsed',!!s.sb);$('sbBtn').innerHTML=ico('panel');$('sbBtn').setAttribute('aria-expanded',String(!s.sb));{const z=({s:.86,m:.93,l:1.05,xl:1.18})[s.fs||'m'];app.style.zoom=z;app.style.setProperty('--zf',z)}app.classList.toggle('dark',s.theme==='dark');app.classList.toggle('easy',s.easy);app.classList.toggle('reduced',s.reduce);$('countryFlag').textContent=info().flag;$('countryLabel').textContent=info().name;$('countryChevron').innerHTML=ico('down');$('themeBtn').innerHTML=ico(s.theme==='dark'?'sun':'moon');
 $('sidebar').innerHTML='<div><div class="side-label">'+T('Tổng quan','Overview')+'</div>'+['home','explore','journey','documents'].map(nav).join('')+'</div><div><div class="side-label">'+T('Lập kế hoạch','Plan')+'</div>'+['visa','education','career','housing'].map(nav).join('')+'</div><div><div class="side-label">'+T('Cuộc sống','Everyday life')+'</div>'+['pocket','work','market','tax','community','english','health','safety'].map(nav).join('')+'</div><div class="side-foot">'+nav('profile')+'<div class="side-brandline"></div></div>';
-$('bottomnav').innerHTML=mainNav.map(i=>i==='chat'?'<button class="bottom-btn" data-act="sasa"><span class="bottom-icon">'+naviPin(30)+'</span><span>'+T('Hỏi Navi','Ask Navi')+'</span></button>':'<button class="bottom-btn '+(s.page===i||i==='home'&&!mainNav.includes(s.page)?'active':'')+'" data-go="'+i+'"><span class="bottom-icon">'+ico(modules[i][0])+'</span><span>'+({home:T('Trang chủ','Home'),journey:T('Lộ trình','Journey'),documents:T('Giấy tờ','Documents'),profile:T('Hồ sơ','Profile')})[i]+'</span></button>').join('');
+$('bottomnav').innerHTML=mainNav.map(i=>i==='chat'?'<button class="bottom-btn" data-act="sasa"><span class="bottom-icon">'+naviPin(34,'idle')+'</span><span>'+T('Hỏi Navi','Ask Navi')+'</span></button>':'<button class="bottom-btn '+(s.page===i||i==='home'&&!mainNav.includes(s.page)?'active':'')+'" data-go="'+i+'"><span class="bottom-icon">'+ico(modules[i][0])+'</span><span>'+({home:T('Trang chủ','Home'),journey:T('Lộ trình','Journey'),documents:T('Giấy tờ','Documents'),profile:T('Hồ sơ','Profile')})[i]+'</span></button>').join('');
 const fn={market:marketPage,admin:adminPage,career:careerPage,community:commPage,documents:docsPage,home,visa,journey,pocket,work,tax,english,explore,compare,profile};$('content').innerHTML=fn[s.page]?fn[s.page]():generic(s.page);
 if(s.page==='home'&&['worker','family','older'].includes(s.role)){const container=$('content').querySelector('.grid.four');if(container){let order=s.role==='worker'?['career','work','pocket','housing','visa','health','english','safety']:s.role==='family'?['education','health','housing','visa','english','safety','pocket','transport']:['english','health','transport','safety','housing','pocket','visa'];container.innerHTML=order.map(x=>tile(x,({career:'Việc làm và kỹ năng',work:'Giờ làm và tiền công',pocket:'Ngân sách',housing:'Nhà ở',visa:'Thông tin visa',health:'Tìm nơi hỗ trợ',english:'Câu giao tiếp',safety:'Liên hệ hỗ trợ',education:'Trường cho con',transport:'Đi lại',community:'Kết nối cộng đồng'})[x])).join('')}}
 }
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
+function toast(msg){$('toast').textContent=msg;if(/^(Đã (lưu|thêm|tải|bật|sao lưu|khôi phục|hoàn)|Saved|Added|Uploaded|Restored)/.test(msg))$('toast').insertAdjacentHTML('afterbegin',naviBot('party'));$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
 function openPanel(title,html){panelFrom=document.activeElement;$('overlay').hidden=false;$('panel').hidden=false;$('panel').innerHTML='<div class="panel-header"><h2>'+title+'</h2><button class="icon-btn" data-act="close" aria-label="Đóng cửa sổ">'+ico('close')+'</button></div>'+html;$('panel').querySelector('button').focus()}
 function closePanel(focus=true){if($('panel').hidden)return;$('panel').hidden=true;$('overlay').hidden=true;if(focus&&panelFrom?.isConnected)panelFrom.focus()}
 function promptVerify(after){openPanel('Xác minh cộng đồng',notice('Mô phỏng luồng xác minh. Không nhập tên thật, số điện thoại, OTP hoặc giấy tờ vào prototype.')+'<div class="card" style="margin-top:14px"><h3>Điều kiện để kết nối</h3><label class="todo"><input type="checkbox" checked disabled><span>Đã đăng nhập tài khoản mẫu</span></label><label class="todo"><input type="checkbox" checked disabled><span>Đã kiểm tra số điện thoại mẫu</span></label><label class="todo"><input type="checkbox" checked disabled><span>Đã kiểm tra tên riêng tư mẫu</span></label></div><button style="margin-top:16px" class="primary block" data-act="confirmVerify" data-val="'+esc(after||'')+'">Mô phỏng xác minh thành công</button>')}
@@ -1288,7 +1347,7 @@ $('sbBtn').onclick=()=>{s.sb=!s.sb;persist();render()};$('themeBtn').onclick=()=
 $('webMode').innerHTML=ico('monitor');$('appMode').innerHTML=ico('phone');$('tourIcon').innerHTML=ico('play');function view(m){$('workspace').classList.toggle('phone-view',m==='app');$('webMode').classList.toggle('selected',m==='web');$('appMode').classList.toggle('selected',m==='app');scrollTop()}$('webMode').onclick=()=>view('web');$('appMode').onclick=()=>view('app');function stopTour(){tour=false;clearTimeout(tourTimer);$('tourIcon').innerHTML=ico('play');$('tourLabel').textContent='Xem demo'}$('tourBtn').onclick=()=>{if(tour)return stopTour();tour=true;$('tourIcon').innerHTML=ico('stop');$('tourLabel').textContent='Dừng demo';const steps=[()=>{go('home');view('app');toast('Trang chủ · giao diện mobile')},()=>{document.querySelector('.layout').scrollBy({top:410,behavior:'smooth'})},()=>{go('visa');s.visaView='options';render()},()=>{s.visaView='optimizer';render();toast('Mô phỏng khoảng cách điểm')},()=>{setCountry('nz');go('visa')},()=>{go('community');s.communityTab='events';render()},()=>{go('journey');toast('Theo dõi hành trình cá nhân')},()=>{go('home');view('web');chat()},()=>{closePanel(false);stopTour();toast('Kết thúc demo · bạn có thể tự khám phá')}];let i=0;function step(){if(!tour)return;steps[i++]();if(i<steps.length)tourTimer=setTimeout(step,3300)}step()};
 render();
 function entryPick(){if(document.getElementById('entryPick'))return;const d=document.createElement('div');d.id='entryPick';d.setAttribute('role','dialog');d.setAttribute('aria-label','Chọn nước muốn xem');
-d.innerHTML='<div class="entry-sheet"><div class="entry-head">'+naviPin(30)+'<strong>'+T('Bạn muốn xem nước nào?','Which country?')+'</strong><button class="entry-x" data-pick="" aria-label="Đóng">✕</button></div><div class="entry-opts">'+[['au','🇦🇺','Australia'],['nz','🇳🇿','New Zealand'],['cmp','⚖️',T('So sánh','Compare')]].map(a=>'<button class="entry-opt '+(a[0]===s.country?'on':'')+'" data-pick="'+a[0]+'"><span>'+a[1]+'</span>'+a[2]+'</button>').join('')+'</div></div>';
+d.innerHTML='<div class="entry-sheet"><div class="entry-head">'+naviPin(42,'wave')+'<strong>'+T('Bạn muốn xem nước nào?','Which country?')+'</strong><button class="entry-x" data-pick="" aria-label="Đóng">✕</button></div><div class="entry-opts">'+[['au','🇦🇺','Australia'],['nz','🇳🇿','New Zealand'],['cmp','⚖️',T('So sánh','Compare')]].map(a=>'<button class="entry-opt '+(a[0]===s.country?'on':'')+'" data-pick="'+a[0]+'"><span>'+a[1]+'</span>'+a[2]+'</button>').join('')+'</div></div>';
 d.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b&&e.target!==d)return;e.stopPropagation();d.remove();const v=b?b.dataset.pick:'';if(v==='cmp')go('compare');else if(v){setCountry(v);go('home')}});
 $('app').appendChild(d)}
 const RET='navivi-return';
@@ -1300,7 +1359,7 @@ if(r.view)s.visaView=r.view;s.oslQ=r.q;s.oslN=r.n;s.page=r.page;render();
 setTimeout(()=>{const a=document.querySelectorAll('#content details');r.open.forEach(i=>{if(a[i])a[i].open=true});window.scrollTo({top:r.y,behavior:'instant'});document.querySelector('.layout').scrollTo({top:r.ly,behavior:'instant'})},150);return true}
 function askOpen(url){saveSpot();document.getElementById('outPick')?.remove();let host='';try{host=new URL(url).hostname.replace(/^www\./,'')}catch{return}
 const d=document.createElement('div');d.id='outPick';d.setAttribute('role','dialog');d.setAttribute('aria-label','Mở trang ngoài app');
-d.innerHTML='<div class="entry-sheet"><div class="entry-head">'+naviPin(30)+'<strong>'+T('Mở trang ngoài app','Open an outside site')+'</strong></div><p class="out-host">'+esc(host)+'</p><p class="hint">'+T('Trang mở ở lớp riêng. Đóng nó lại là về đúng chỗ bạn đang xem.','It opens separately. Close it to come back to this spot.')+'</p><div class="out-btns"><button class="secondary" data-out="no">'+T('Ở lại','Stay')+'</button><a class="primary" data-out="go" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+T('Mở trang','Open')+'</a></div></div>';
+d.innerHTML='<div class="entry-sheet"><div class="entry-head">'+naviPin(42,'point')+'<strong>'+T('Mở trang ngoài app','Open an outside site')+'</strong></div><p class="out-host">'+esc(host)+'</p><p class="hint">'+T('Trang mở ở lớp riêng. Đóng nó lại là về đúng chỗ bạn đang xem.','It opens separately. Close it to come back to this spot.')+'</p><div class="out-btns"><button class="secondary" data-out="no">'+T('Ở lại','Stay')+'</button><a class="primary" data-out="go" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+T('Mở trang','Open')+'</a></div></div>';
 d.addEventListener('click',e=>{const b=e.target.closest('[data-out]');if(b||e.target===d)setTimeout(()=>d.remove(),b&&b.dataset.out==='go'?100:0)});$('app').appendChild(d)}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.dataset.out||!/^https?:/i.test(a.getAttribute('href')))return;e.preventDefault();askOpen(a.href)},true);
 /* giữ chỗ đang xem khi vẽ lại cùng một trang */

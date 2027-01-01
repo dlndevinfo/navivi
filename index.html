@@ -365,6 +365,10 @@ body{line-height:1.6}
 #app.dark .action-tile[data-go=tax] .tile-icon,#app.dark .action-tile[data-go=pocket] .tile-icon,#app.dark .round-btn[data-val=tax] .round-ico{background:#33373f;color:#c3cad5}
 #app .round-btn[data-val=occ] .round-ico{background:#fde8e8;color:#c01c28}
 #app.dark .round-btn[data-val=occ] .round-ico{background:#4a2628;color:#ff9d9d}
+.dmy{position:relative;display:inline-block;min-width:132px}
+.dmy-text{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 32px 8px 10px;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.4;white-space:nowrap}
+.dmy-text::after{content:"📅";position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:13px}
+.dmy input[type=date]{position:absolute;inset:0;width:100%!important;height:100%;opacity:0;cursor:pointer;margin:0}
 </style><style>#previewbar{display:none!important}.app-header,#workspace.phone-view .app-header{top:0!important}#sidebar{top:var(--hh,78px)!important;height:calc(100dvh/var(--zf,1) - var(--hh,78px))!important}#overlay{inset:0!important}#panel{top:0!important}#app{min-height:calc(100dvh/var(--zf,1))!important}@media(min-width:761px){.layout{min-height:calc((100vh - var(--hh,78px))/var(--zf,1))!important}}</style></head>
 <body>
 <div id="previewbar"><div class="preview-title"><span class="preview-dot"></span> Prototype thiết kế <span class="preview-extra">· Bản demo công khai · Dữ liệu minh họa</span></div><div class="preview-actions"><button id="tourBtn" class="preview-button"><span id="tourIcon"></span><span id="tourLabel">Xem demo</span></button><div class="view-toggle" aria-label="Chế độ xem"><button id="webMode" class="selected" title="Giao diện web" aria-label="Giao diện web"></button><button id="appMode" title="Giao diện điện thoại" aria-label="Giao diện điện thoại"></button></div></div></div>
@@ -1218,4 +1222,10 @@ const on=b.findIndex(x=>x.classList.contains('on')||x.classList.contains('active
 sel.innerHTML=(on<0?'<option value="">Bấm để chọn…</option>':'')+b.map((x,i)=>'<option value="'+i+'"'+(i===on?' selected':'')+'>'+esc(x.textContent.trim())+'</option>').join('');
 sel.addEventListener('change',()=>{if(sel.value!=='')b[+sel.value].click()});g.after(sel)})}
 new MutationObserver(compactTabs).observe($('content'),{childList:true,subtree:true});compactTabs();
+
+// Mọi ô ngày hiện dd/mm/yyyy, vẫn bấm để mở lịch
+(()=>{const fmt=v=>v?v.split('-').reverse().join('/'):'dd/mm/yyyy';
+const dress=()=>{document.querySelectorAll('input[type=date]:not([data-dmy])').forEach(i=>{i.dataset.dmy='1';const w=document.createElement('span');w.className='dmy';const t=document.createElement('span');t.className='dmy-text';t.textContent=fmt(i.value);t.setAttribute('aria-hidden','true');i.before(w);w.append(t,i);
+const up=()=>{t.textContent=fmt(i.value)};i.addEventListener('input',up);i.addEventListener('change',up);i.addEventListener('click',()=>{try{i.showPicker()}catch(e){}})})};
+new MutationObserver(dress).observe(document.body,{childList:true,subtree:true});dress()})();
 </script><script>(()=>{const f=()=>{const a=document.querySelector(".app-header");if(a)document.documentElement.style.setProperty("--hh",a.offsetHeight+"px")};addEventListener("resize",f);new MutationObserver(f).observe(document.body,{childList:true,subtree:true});f()})()</script></body></html>

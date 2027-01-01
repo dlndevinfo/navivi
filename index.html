@@ -365,7 +365,7 @@ body{line-height:1.6}
 #app.dark .action-tile[data-go=tax] .tile-icon,#app.dark .action-tile[data-go=pocket] .tile-icon,#app.dark .round-btn[data-val=tax] .round-ico{background:#33373f;color:#c3cad5}
 #app .round-btn[data-val=occ] .round-ico{background:#fde8e8;color:#c01c28}
 #app.dark .round-btn[data-val=occ] .round-ico{background:#4a2628;color:#ff9d9d}
-</style><style>#previewbar{display:none!important}.app-header,#workspace.phone-view .app-header{top:0!important}</style></head>
+</style><style>#previewbar{display:none!important}.app-header,#workspace.phone-view .app-header{top:0!important}#sidebar{top:var(--hh,78px)!important;height:calc(100dvh/var(--zf,1) - var(--hh,78px))!important}#overlay{inset:0!important}#panel{top:0!important}#app{min-height:calc(100dvh/var(--zf,1))!important}@media(min-width:761px){.layout{min-height:calc((100vh - var(--hh,78px))/var(--zf,1))!important}}</style></head>
 <body>
 <div id="previewbar"><div class="preview-title"><span class="preview-dot"></span> Prototype thiết kế <span class="preview-extra">· Bản demo công khai · Dữ liệu minh họa</span></div><div class="preview-actions"><button id="tourBtn" class="preview-button"><span id="tourIcon"></span><span id="tourLabel">Xem demo</span></button><div class="view-toggle" aria-label="Chế độ xem"><button id="webMode" class="selected" title="Giao diện web" aria-label="Giao diện web"></button><button id="appMode" title="Giao diện điện thoại" aria-label="Giao diện điện thoại"></button></div></div></div>
 <div id="workspace"><div id="app">
@@ -1218,4 +1218,4 @@ const on=b.findIndex(x=>x.classList.contains('on')||x.classList.contains('active
 sel.innerHTML=(on<0?'<option value="">Bấm để chọn…</option>':'')+b.map((x,i)=>'<option value="'+i+'"'+(i===on?' selected':'')+'>'+esc(x.textContent.trim())+'</option>').join('');
 sel.addEventListener('change',()=>{if(sel.value!=='')b[+sel.value].click()});g.after(sel)})}
 new MutationObserver(compactTabs).observe($('content'),{childList:true,subtree:true});compactTabs();
-</script></body></html>
+</script><script>(()=>{const f=()=>{const a=document.querySelector(".app-header");if(a)document.documentElement.style.setProperty("--hh",a.offsetHeight+"px")};addEventListener("resize",f);new MutationObserver(f).observe(document.body,{childList:true,subtree:true});f()})()</script></body></html>

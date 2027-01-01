@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uHlkPIvgVXgtcmWA07IDQ8x/3TY6iUqiVzsyk1SG8i0=' 'sha256-O3GEfCr4A3tt6XE8lV/Z+vma/EccA2BoxykMfNp/cko=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org; font-src data:; connect-src 'self'; frame-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MylxfcFtXBZ236UQID2ySCQQ/vHkHsCHndI96+QobuA=' 'sha256-O3GEfCr4A3tt6XE8lV/Z+vma/EccA2BoxykMfNp/cko=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org; font-src data:; connect-src 'self'; frame-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#095BD4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -413,6 +413,24 @@ body{line-height:1.6}
 .vault-code{font:700 19px/1.5 ui-monospace,monospace;letter-spacing:.04em;border:1px dashed var(--line);border-radius:10px;padding:12px;overflow-wrap:anywhere;user-select:all}
 .vault-check{display:block;margin:8px 0}
 .vault-msg{color:#c0262d;font-size:14px;min-height:1em}
+button,a,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#scrim{display:none}
+@media(max-width:680px){
+#app #sbBtn,#workspace #sbBtn{display:grid!important;place-items:center}
+#app .layout #sidebar{display:flex!important;position:fixed!important;top:0!important;bottom:0;left:0;width:min(300px,84vw);height:100dvh!important;z-index:96;overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top)) 14px 24px;transform:translateX(-105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+body.drawer #app .layout #sidebar,#sidebar[style*="transform"]{visibility:visible!important}
+body.drawer #app .layout #sidebar{transform:none;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#scrim{display:block;position:fixed;inset:0;z-index:95;background:rgba(15,25,45,.42);opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}
+body.drawer #scrim{opacity:1;visibility:visible;transition:opacity .28s}
+body.drawer{overflow:hidden}
+body.drawer #bottomnav{z-index:1!important}
+#app #panel,#workspace #panel{top:auto!important;bottom:0!important;left:0;right:0;width:100%!important;max-height:88dvh!important;border-radius:20px 20px 0 0;padding-top:8px;overscroll-behavior:contain;animation:sheet .28s cubic-bezier(.2,.8,.2,1);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+#panel::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 10px}
+#app .page{animation:pagein .2s ease-out}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes pagein{from{opacity:.35}}
+@media(prefers-reduced-motion:reduce){#sidebar,#scrim,#panel,#app .page{transition:none!important;animation:none!important}}
 </style><style>#previewbar{display:none!important}.app-header,#workspace.phone-view .app-header{top:0!important}#sidebar{top:var(--hh,78px)!important;height:calc(100dvh/var(--zf,1) - var(--hh,78px))!important}#overlay{inset:0!important}#panel{top:0!important}#app{min-height:calc(100dvh/var(--zf,1))!important}@media(min-width:761px){.layout{min-height:calc((100vh - var(--hh,78px))/var(--zf,1))!important}}</style></head>
 <body>
 <div id="previewbar"><div class="preview-title"><span class="preview-dot"></span> Prototype thiết kế <span class="preview-extra">· Bản demo công khai · Dữ liệu minh họa</span></div><div class="preview-actions"><button id="tourBtn" class="preview-button"><span id="tourIcon"></span><span id="tourLabel">Xem demo</span></button><div class="view-toggle" aria-label="Chế độ xem"><button id="webMode" class="selected" title="Giao diện web" aria-label="Giao diện web"></button><button id="appMode" title="Giao diện điện thoại" aria-label="Giao diện điện thoại"></button></div></div></div>
@@ -1407,4 +1425,29 @@ const l=document.createElement('a');l.className='gcal';l.target='_blank';l.rel='
 const dress=()=>{document.querySelectorAll('.todo-row:not([data-cal])').forEach(r=>{r.dataset.cal='1';const i=r.querySelector('input[data-due]'),s=r.querySelector('.todo span');if(i&&i.value&&s)r.append(link(s.firstChild.textContent.trim(),i.value))});
 document.querySelectorAll('[data-act=removeDoc]:not([data-cal])').forEach(b=>{b.dataset.cal='1';const row=b.closest('.job-row'),m=row.querySelector('small').textContent.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)row.querySelector('.info').append(link('hết hạn '+row.querySelector('strong').textContent,m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')))})};
 new MutationObserver(dress).observe(document.body,{childList:true,subtree:true});dress()})();
+
+// Vuốt trên điện thoại: mở/đóng menu, kéo cửa sổ xuống để đóng
+(()=>{const mq=matchMedia('(max-width:680px)'),B=document.body,q=id=>document.getElementById(id),standalone=()=>navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+const scrim=document.createElement('div');scrim.id='scrim';(q('app')||B).append(scrim);
+const setDrawer=v=>{B.classList.toggle('drawer',v);const b=q('sbBtn');if(b&&mq.matches)b.setAttribute('aria-expanded',v)};
+addEventListener('click',e=>{if(!mq.matches)return;const t=e.target;if(t.closest('#sbBtn')){e.stopPropagation();e.preventDefault();setDrawer(!B.classList.contains('drawer'))}else if(t===scrim||t.closest('#sidebar [data-go],#sidebar .nav-btn'))setDrawer(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});mq.addEventListener('change',()=>setDrawer(false));
+const scrollsX=el=>{for(;el&&el!==B;el=el.parentElement){if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX))return true}return false};
+let g=null;
+const move=e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+if(!g.mode){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;const h=Math.abs(dx)>Math.abs(dy)*1.3,panel=q('panel');
+if(panel&&!panel.hidden){if(!h&&dy>0&&panel.contains(g.target)&&panel.scrollTop<=0)g.mode='sheet';else return end()}
+else if(B.classList.contains('drawer')){if(h&&dx<0)g.mode='close';else return end()}
+else if(h&&dx>0&&(g.x>24||standalone())&&!document.querySelector('#fileView,#entryPick')&&!g.target.closest('input,select,textarea,[draggable=true]')&&!scrollsX(g.target))g.mode='open';
+else return end();
+g.el=q(g.mode==='sheet'?'panel':'sidebar');g.size=g.mode==='sheet'?g.el.offsetHeight:g.el.offsetWidth;g.el.style.transition='none';scrim.style.transition='none'}
+if(e.cancelable)e.preventDefault();
+g.vx=(t.clientX-g.lx)/Math.max(1,e.timeStamp-g.lt);g.vy=(t.clientY-g.ly)/Math.max(1,e.timeStamp-g.lt);g.lx=t.clientX;g.ly=t.clientY;g.lt=e.timeStamp;
+if(g.mode==='sheet'){g.d=Math.max(0,dy);g.el.style.transform='translateY('+g.d+'px)'}
+else{const open=g.mode==='open',x=open?Math.min(0,-g.size+dx):Math.min(0,dx);g.d=Math.abs(dx);g.el.style.transform='translateX('+x+'px)';scrim.style.visibility='visible';scrim.style.opacity=Math.max(0,1+x/g.size)}};
+function end(){const c=g;g=null;removeEventListener('touchmove',move);if(!c||!c.mode)return;c.el.style.transition='';c.el.style.transform='';scrim.style.cssText='';
+const far=(c.d||0)>c.size*(c.mode==='sheet'?.25:.35),fast=c.mode==='sheet'?c.vy>.5:c.mode==='open'?c.vx>.4:c.vx<-.4;
+if(c.mode==='sheet'){if(far||fast)closePanel()}else if(c.mode==='open')setDrawer(far||fast);else setDrawer(!(far||fast))}
+addEventListener('touchstart',e=>{if(!mq.matches||e.touches.length!==1)return;const t=e.touches[0];g={x:t.clientX,y:t.clientY,lx:t.clientX,ly:t.clientY,lt:e.timeStamp,target:e.target,vx:0,vy:0};addEventListener('touchmove',move,{passive:false})},{passive:true});
+addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',end,{passive:true})})();
 </script><script>(()=>{const f=()=>{const a=document.querySelector(".app-header");if(a)document.documentElement.style.setProperty("--hh",a.offsetHeight+"px")};addEventListener("resize",f);new MutationObserver(f).observe(document.body,{childList:true,subtree:true});f()})()</script></body></html>

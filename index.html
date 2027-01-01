@@ -320,6 +320,8 @@ body{line-height:1.6}
 .entry-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .entry-opt{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);border-radius:13px;background:none;color:inherit;font:inherit;font-size:13.5px;padding:13px 4px;cursor:pointer}
 .entry-opt span{font-size:24px}.entry-opt.on{border-color:#1857c0;border-width:2px}
+#content .tabs.compacted{display:none}
+.tab-select{display:block;width:100%;max-width:460px;margin:8px 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:inherit;font:inherit}
 </style><style>#previewbar{display:none!important}.app-header,#workspace.phone-view .app-header{top:0!important}</style></head>
 <body>
 <div id="previewbar"><div class="preview-title"><span class="preview-dot"></span> Prototype thiết kế <span class="preview-extra">· Bản demo công khai · Dữ liệu minh họa</span></div><div class="preview-actions"><button id="tourBtn" class="preview-button"><span id="tourIcon"></span><span id="tourLabel">Xem demo</span></button><div class="view-toggle" aria-label="Chế độ xem"><button id="webMode" class="selected" title="Giao diện web" aria-label="Giao diện web"></button><button id="appMode" title="Giao diện điện thoại" aria-label="Giao diện điện thoại"></button></div></div></div>
@@ -420,8 +422,6 @@ sect('Hôm nay của bạn')+
 '<button class="stat" data-go="documents"><span class="stat-icon">'+ico('docs')+'</span><span><small>Giấy tờ</small><strong>'+(dd?(dl<0?esc(dd.name)+' đã hết hạn':esc(dd.name)+' còn '+dl+' ngày'):'Chưa có giấy tờ')+'</strong><em>'+(dd?'Hết hạn '+fmtD(dd.exp):'Thêm hộ chiếu, visa...')+'</em></span></button>'+
 '<button class="stat" data-go="'+(st?'explore':'explore')+'"><span class="stat-icon">'+ico('calendar')+'</span><span><small>Sự kiện sắp tới</small><strong>'+(st?ev.length+' ở '+esc(st):'Chọn '+(c==='au'?'bang':'vùng'))+'</strong><em>'+(st?'Do cộng đồng đăng':'để xem sự kiện quanh bạn')+'</em></span></button></div>'+
 (st&&ev.length?sect('Sự kiện quanh bạn','<button class="text-button" data-go="community">Cộng đồng '+ico('chevron')+'</button>')+'<div class="card compact">'+ev.slice(0,3).map(p=>postRow(p,s.posts)).join('')+'</div>':'')+
-sect(T('Khám phá','Explore'),'<button class="text-button" data-go="explore">'+T('Xem tất cả','All')+' '+ico('chevron')+'</button>')+
-'<div class="grid four home-shortcuts">'+tile('visa','Lộ trình, điểm, đợt mời')+tile('career','Việc làm, CV')+tile('housing','Thuê nhà')+tile('community','Sự kiện, tình nguyện')+tile('tax','Thuế, hoàn GST')+tile('health','GP, nhà thuốc','peach')+tile('english','Giao tiếp hằng ngày')+tile('pocket','Ngân sách')+'</div>'+
 '</div>'}
 const PT={age:[['Dưới 18 hoặc từ 45 tuổi',0],['18 đến dưới 25 tuổi',25],['25 đến dưới 33 tuổi',30],['33 đến dưới 40 tuổi',25],['40 đến dưới 45 tuổi',15]],
 eng:[['Competent English',0],['Proficient English',10],['Superior English',20]],
@@ -958,4 +958,9 @@ d.innerHTML='<div class="entry-sheet"><div class="entry-head">'+naviPin(30)+'<st
 d.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b&&e.target!==d)return;e.stopPropagation();d.remove();const v=b?b.dataset.pick:'';if(v==='cmp')go('compare');else if(v){setCountry(v);go('home')}});
 $('app').appendChild(d)}
 entryPick();
+function compactTabs(){document.querySelectorAll('#content .tabs:not(.compacted)').forEach(g=>{const b=[...g.querySelectorAll(':scope>button')];if(b.length<=5)return;g.classList.add('compacted');const sel=document.createElement('select');sel.className='tab-select';sel.setAttribute('aria-label','Chọn mục');
+const on=b.findIndex(x=>x.classList.contains('on')||x.classList.contains('active')||x.classList.contains('selected'));
+sel.innerHTML=(on<0?'<option value="">Bấm để chọn…</option>':'')+b.map((x,i)=>'<option value="'+i+'"'+(i===on?' selected':'')+'>'+esc(x.textContent.trim())+'</option>').join('');
+sel.addEventListener('change',()=>{if(sel.value!=='')b[+sel.value].click()});g.after(sel)})}
+new MutationObserver(compactTabs).observe($('content'),{childList:true,subtree:true});compactTabs();
 </script></body></html>

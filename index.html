@@ -349,6 +349,22 @@ body{line-height:1.6}
 .ph-big{display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;background:#dfe6f2}.noimg{display:flex;align-items:center;justify-content:center;font-size:13px}.ph-extra{margin-top:10px}.ph-form a{display:inline-block;text-decoration:none}
 .path-chips{display:flex;flex-wrap:wrap;gap:6px}.path-card{margin-top:10px}.path-card.top{border:2px solid var(--blue)}.path-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-weight:700;font-size:13px;margin:8px 0}.path-k small{display:block;font-weight:400}
 .path-chips .chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* Bảng màu theo chủ đề, đỏ/vàng/xanh lá để riêng cho tình trạng (Linh duyệt 1/1/2027) */
+#app .action-tile[data-go=visa] .tile-icon,#app .action-tile[data-go=health] .tile-icon,#app .action-tile[data-go=safety] .tile-icon,#app .action-tile[data-go=documents] .tile-icon,#app .action-tile[data-go=journey] .tile-icon,#app .round-btn[data-val=visa] .round-ico{background:#eaf1fd;color:#095bd4}
+#app.dark .action-tile[data-go=visa] .tile-icon,#app.dark .action-tile[data-go=health] .tile-icon,#app.dark .action-tile[data-go=safety] .tile-icon,#app.dark .action-tile[data-go=documents] .tile-icon,#app.dark .action-tile[data-go=journey] .tile-icon,#app.dark .round-btn[data-val=visa] .round-ico{background:#223453;color:#9cc2ff}
+#app .action-tile[data-go=education] .tile-icon,#app .action-tile[data-go=english] .tile-icon,#app .round-btn[data-val=school] .round-ico,#app .round-btn[data-val=sch] .round-ico{background:#f2e9fb;color:#7b2cbf}
+#app.dark .action-tile[data-go=education] .tile-icon,#app.dark .action-tile[data-go=english] .tile-icon,#app.dark .round-btn[data-val=school] .round-ico,#app.dark .round-btn[data-val=sch] .round-ico{background:#3a2b4d;color:#d3a6f5}
+#app .action-tile[data-go=career] .tile-icon,#app .action-tile[data-go=work] .tile-icon,#app .action-tile[data-go=market] .tile-icon,#app .round-btn[data-val=career] .round-ico{background:#f1e7df;color:#6d4324}
+#app.dark .action-tile[data-go=career] .tile-icon,#app.dark .action-tile[data-go=work] .tile-icon,#app.dark .action-tile[data-go=market] .tile-icon,#app.dark .round-btn[data-val=career] .round-ico{background:#3d3029;color:#dcb79a}
+#app .action-tile[data-go=housing] .tile-icon,#app .action-tile[data-go=transport] .tile-icon,#app .round-btn[data-val=housing] .round-ico{background:#dcf4f8;color:#00748a}
+#app.dark .action-tile[data-go=housing] .tile-icon,#app.dark .action-tile[data-go=transport] .tile-icon,#app.dark .round-btn[data-val=housing] .round-ico{background:#173a42;color:#7dd6e6}
+#app .action-tile[data-go=community] .tile-icon,#app .round-btn[data-val=community] .round-ico{background:#fde7f2;color:#c42a74}
+#app.dark .action-tile[data-go=community] .tile-icon,#app.dark .round-btn[data-val=community] .round-ico{background:#47293a;color:#f7a1cb}
+#app .action-tile[data-go=tax] .tile-icon,#app .action-tile[data-go=pocket] .tile-icon,#app .round-btn[data-val=tax] .round-ico{background:#eef0f3;color:#4b5563}
+#app.dark .action-tile[data-go=tax] .tile-icon,#app.dark .action-tile[data-go=pocket] .tile-icon,#app.dark .round-btn[data-val=tax] .round-ico{background:#33373f;color:#c3cad5}
+#app .round-btn[data-val=occ] .round-ico{background:#fde8e8;color:#c01c28}
+#app.dark .round-btn[data-val=occ] .round-ico{background:#4a2628;color:#ff9d9d}
 </style><style>#previewbar{display:none!important}.app-header,#workspace.phone-view .app-header{top:0!important}</style></head>
 <body>
 <div id="previewbar"><div class="preview-title"><span class="preview-dot"></span> Prototype thiết kế <span class="preview-extra">· Bản demo công khai · Dữ liệu minh họa</span></div><div class="preview-actions"><button id="tourBtn" class="preview-button"><span id="tourIcon"></span><span id="tourLabel">Xem demo</span></button><div class="view-toggle" aria-label="Chế độ xem"><button id="webMode" class="selected" title="Giao diện web" aria-label="Giao diện web"></button><button id="appMode" title="Giao diện điện thoại" aria-label="Giao diện điện thoại"></button></div></div></div>

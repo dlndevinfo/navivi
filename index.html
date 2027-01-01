@@ -522,6 +522,10 @@ body .vault-code,body code{font-family:'Roboto Mono',ui-monospace,monospace!impo
 /* chữ lớn: đầu trang và thanh dưới không được tràn */
 @media(max-width:400px){#app header{gap:6px}#bottomnav button{white-space:nowrap}}
 @media(max-width:400px){#app.bigtext .app-header .brand span{display:none}#app.bigtext .app-header,#app.bigtext .header-left{gap:4px}#app.bigtext .app-header{padding-left:8px;padding-right:8px}#app.bigtext #bottomnav button{padding-left:0;padding-right:0;letter-spacing:-.2px}}
+
+/* icon tròn trang chủ to hơn */
+#app .round-btn .round-ico{width:64px;height:64px;flex:none}
+#app .round-btn .round-ico svg{width:32px;height:32px;stroke-width:1.9}
 </style><style>#previewbar{display:none!important}.app-header,#workspace.phone-view .app-header{top:0!important}#sidebar{top:var(--hh,78px)!important;height:calc(100dvh/var(--zf,1) - var(--hh,78px))!important}#overlay{inset:0!important}#panel{top:0!important}#app{min-height:calc(100dvh/var(--zf,1))!important}@media(min-width:761px){.layout{min-height:calc((100vh - var(--hh,78px))/var(--zf,1))!important}}</style></head>
 <body>
 <div id="previewbar"><div class="preview-title"><span class="preview-dot"></span> Prototype thiết kế <span class="preview-extra">· Bản demo công khai · Dữ liệu minh họa</span></div><div class="preview-actions"><button id="tourBtn" class="preview-button"><span id="tourIcon"></span><span id="tourLabel">Xem demo</span></button><div class="view-toggle" aria-label="Chế độ xem"><button id="webMode" class="selected" title="Giao diện web" aria-label="Giao diện web"></button><button id="appMode" title="Giao diện điện thoại" aria-label="Giao diện điện thoại"></button></div></div></div>

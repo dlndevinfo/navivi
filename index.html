@@ -313,6 +313,13 @@ body{line-height:1.6}
 #app.dark .rank-n,#app.dark .round-ico{color:#8ab4ff}
 .app-header .brand small{display:none}
 .where-card{margin-bottom:18px}.where-card .tabs{margin:10px 0 0;flex-wrap:wrap}
+#entryPick{position:fixed;inset:0;z-index:200;background:rgba(15,25,45,.35);display:flex;align-items:flex-start;justify-content:center;padding:12px}
+.entry-sheet{width:min(460px,100%);background:var(--surface);color:inherit;border-radius:18px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.entry-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}.entry-head strong{flex:1;font-size:16px}
+.entry-x{background:none;border:0;color:inherit;font-size:16px;cursor:pointer;padding:6px}
+.entry-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.entry-opt{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);border-radius:13px;background:none;color:inherit;font:inherit;font-size:13.5px;padding:13px 4px;cursor:pointer}
+.entry-opt span{font-size:24px}.entry-opt.on{border-color:#1857c0;border-width:2px}
 </style><style>#previewbar{display:none!important}.app-header,#workspace.phone-view .app-header{top:0!important}</style></head>
 <body>
 <div id="previewbar"><div class="preview-title"><span class="preview-dot"></span> Prototype thiết kế <span class="preview-extra">· Bản demo công khai · Dữ liệu minh họa</span></div><div class="preview-actions"><button id="tourBtn" class="preview-button"><span id="tourIcon"></span><span id="tourLabel">Xem demo</span></button><div class="view-toggle" aria-label="Chế độ xem"><button id="webMode" class="selected" title="Giao diện web" aria-label="Giao diện web"></button><button id="appMode" title="Giao diện điện thoại" aria-label="Giao diện điện thoại"></button></div></div></div>
@@ -946,4 +953,9 @@ $('countryButton').onclick=()=>openPanel('Chọn quốc gia','<div class="card c
 $('sbBtn').onclick=()=>{s.sb=!s.sb;persist();render()};$('themeBtn').onclick=()=>action('setting','theme');$('overlay').onclick=()=>closePanel();document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();if(e.key==='Tab'&&!$('panel').hidden){const f=[...$('panel').querySelectorAll('button,input,select,a[href]')].filter(x=>!x.disabled&&!x.hidden);if(f.length&&e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(f.length&&!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}});
 $('webMode').innerHTML=ico('monitor');$('appMode').innerHTML=ico('phone');$('tourIcon').innerHTML=ico('play');function view(m){$('workspace').classList.toggle('phone-view',m==='app');$('webMode').classList.toggle('selected',m==='web');$('appMode').classList.toggle('selected',m==='app');scrollTop()}$('webMode').onclick=()=>view('web');$('appMode').onclick=()=>view('app');function stopTour(){tour=false;clearTimeout(tourTimer);$('tourIcon').innerHTML=ico('play');$('tourLabel').textContent='Xem demo'}$('tourBtn').onclick=()=>{if(tour)return stopTour();tour=true;$('tourIcon').innerHTML=ico('stop');$('tourLabel').textContent='Dừng demo';const steps=[()=>{go('home');view('app');toast('Trang chủ · giao diện mobile')},()=>{document.querySelector('.layout').scrollBy({top:410,behavior:'smooth'})},()=>{go('visa');s.visaView='options';render()},()=>{s.visaView='optimizer';render();toast('Mô phỏng khoảng cách điểm')},()=>{setCountry('nz');go('visa')},()=>{go('community');s.communityTab='events';render()},()=>{go('journey');toast('Theo dõi hành trình cá nhân')},()=>{go('home');view('web');chat()},()=>{closePanel(false);stopTour();toast('Kết thúc demo · bạn có thể tự khám phá')}];let i=0;function step(){if(!tour)return;steps[i++]();if(i<steps.length)tourTimer=setTimeout(step,3300)}step()};
 render();
+function entryPick(){if(document.getElementById('entryPick'))return;const d=document.createElement('div');d.id='entryPick';d.setAttribute('role','dialog');d.setAttribute('aria-label','Chọn nước muốn xem');
+d.innerHTML='<div class="entry-sheet"><div class="entry-head">'+naviPin(30)+'<strong>'+T('Bạn muốn xem nước nào?','Which country?')+'</strong><button class="entry-x" data-pick="" aria-label="Đóng">✕</button></div><div class="entry-opts">'+[['au','🇦🇺','Australia'],['nz','🇳🇿','New Zealand'],['cmp','⚖️',T('So sánh','Compare')]].map(a=>'<button class="entry-opt '+(a[0]===s.country?'on':'')+'" data-pick="'+a[0]+'"><span>'+a[1]+'</span>'+a[2]+'</button>').join('')+'</div></div>';
+d.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b&&e.target!==d)return;e.stopPropagation();d.remove();const v=b?b.dataset.pick:'';if(v==='cmp')go('compare');else if(v){setCountry(v);go('home')}});
+$('app').appendChild(d)}
+entryPick();
 </script></body></html>
